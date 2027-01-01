@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Khansa ♡</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(140deg,#dff5f2,#ffe8f0);
+  font-family:Georgia,serif;
+  color:#26304e;
+  text-align:center;
+  padding:35px 16px;
+}
+.card{
+  max-width:440px;
+  margin:auto;
+  background:#fff4f7;
+  border-radius:25px;
+  padding:27px 20px;
+  box-shadow:0 10px 35px #8d718533;
+}
+h1{font-size:43px;font-style:italic;margin:12px}
+.sub{font-family:Arial,sans-serif;font-size:15px}
+.envelope{
+  margin:30px auto;
+  width:220px;height:145px;
+  background:#dba5b8;
+  position:relative;
+  border-radius:8px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 7px 15px #b77d9255;
+}
+.envelope:before{
+  content:"";
+  position:absolute;top:0;
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-top:85px solid #efc4d1;
+}
+.envelope span{
+  position:relative;
+  z-index:2;
+  font-size:35px;
+  margin-top:30px;
+}
+button{
+  background:#283454;color:white;
+  border:0;border-radius:25px;
+  padding:13px 22px;
+  margin:9px;
+  font-size:14px;cursor:pointer;
+}
+#letter{display:none;line-height:1.8;text-align:left}
+#letter h2{text-align:center}
+.photos{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;margin:20px 0;
+}
+.photo{
+  background:#fff;
+  border-radius:14px;
+  padding:8px;
+  min-width:0;
+}
+.photo img{
+  width:100%;height:145px;
+  object-fit:cover;border-radius:10px;
+}
+.photo input{width:100%;font-size:11px;margin-top:8px}
+#music{display:none;margin-top:20px}
+iframe{width:100%;height:200px;border:0;border-radius:12px}
+footer{font-size:12px;margin-top:25px;color:#94758a}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Open me ♡</h1>
+  <p class="sub">A little New Year surprise is waiting</p>
+  <p>For Khansa, with love and warm wishes.</p>
+
+  <div class="envelope" onclick="openLetter()">
+    <span>💌</span>
+  </div>
+
+  <button onclick="openLetter()">Open your letter ♡</button>
+
+  <section id="letter">
+    <h2>Happy New Year 2027 ✨</h2>
+    <p>Dear Khansa,</p>
+    <p>
+      Happy New Year! Semoga tahun ini membawa banyak
+      kebahagiaan, kesehatan, dan hal-hal baik buat kamu.
+      Semoga semua hal yang sedang kamu usahakan bisa
+      berjalan dengan indah.
+    </p>
+    <p>
+      Thank you for being someone who makes ordinary
+      moments feel a little more special.
+      I hope you keep smiling and never forget how
+      wonderful you are.
+    </p>
+    <p>
+      And maybe, in this new year, we can make
+      more beautiful memories together.
+    </p>
+    <p>
+      Once again, Happy New Year, Khansa. 🤍
+    </p>
+    <p style="text-align:right">
+      With warm wishes,<br>
+      <b>Ziwa ♡</b>
+    </p>
+
+    <hr>
+    <h2>Little things for you 🌷</h2>
+    <div class="photos">
+      <div class="photo">
+        <img id="lily" alt="Lily flower"
+        src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=500">
+        <b>Lily for you 🌷</b>
+        <input type="file" accept="image/*"
+        onchange="changePhoto(event,'lily')">
+      </div>
+      <div class="photo">
+        <img id="kitty" alt="Hello Kitty"
+        src="https://placehold.co/400x400/ffe6ef/9b5974?text=Hello+Kitty+%E2%99%A1">
+        <b>Hello Kitty ♡</b>
+        <input type="file" accept="image/*"
+        onchange="changePhoto(event,'kitty')">
+      </div>
+    </div>
+
+    <hr>
+    <h2>A song for you 🎵</h2>
+    <p style="text-align:center">
+      Cinderella — Mac Miller
+    </p>
+    <button onclick="playSong()">Play our song ♡</button>
+    <div id="music">
+      <iframe id="player"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <footer>2027 • Made with warm wishes by Ziwa</footer>
+</div>
+
+<script>
+function openLetter(){
+  document.getElementById('letter').style.display='block';
+  document.getElementById('letter').scrollIntoView({
+    behavior:'smooth',block:'start'
+  });
+}
+function changePhoto(event,id){
+  const file=event.target.files[0];
+  if(file){
+    document.getElementById(id).src=URL.createObjectURL(file);
+  }
+}
+function playSong(){
+  document.getElementById('music').style.display='block';
+  document.getElementById('player').src=
+  'https://www.youtube.com/embed/0fcsGS1dEro?autoplay=1';
+}
+</script>
+</body>
+</html>
